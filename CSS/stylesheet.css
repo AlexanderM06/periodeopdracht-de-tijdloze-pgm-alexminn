@@ -1,0 +1,639 @@
+/*Global*/
+:root {
+    --white: hsl(0, 0%, 100%);
+    --black: hsl(0, 0%, 0%);
+    --main-yellow: hsl(48, 100%, 75.49%);
+    --secondary-yellow: hsl(48.29, 100%, 91.96%);
+    --gray: hsl(223.08, 21.08%, 36.27%);
+    --lightgray: hsl(0, 0%, 89.8%);
+
+    /*Darkmode colors*/
+    --dark-header: hsl(224, 19.48%, 15.1%);
+    --dark-main: hsl(210, 25%, 7.84%);
+    --dark-rank: hsl(223.85, 23.64%, 21.57%);
+
+    --standard-unit: 1rem;
+    --standard-border: 1.5px solid var(--lightgray);
+
+    --header-button-height: 0.625rem;
+    --favorite-button-wh: 3rem;
+    --footer-button-height: 0.25rem;
+    --button-gap: 0.5rem;
+    --button-radius: 6.25rem;
+    --p-height: 0.938rem;
+    --header-unit: 2.188rem;
+    --logo-width: 4rem;
+    --arrow-width: 1.5rem;
+    --mobile-lastcardpb: 5rem;
+
+    --desktop-padding-height: 3.75rem;
+    --desktop-padding-width: 9rem;
+
+    --mainlinks-size: 0.875rem;
+    --footerlinks-size: 0.75rem;
+    --big-title: 2.813rem;
+    --title: 1.375rem;
+    --loader-size: 2.5rem;
+    --rankup-size: 0.688rem;
+    --mobile-subpagetitle: 1.875rem;
+    --desktop-subpagetitle: 2.625rem;
+
+    --medium-lineheight: 115.556%;
+}
+
+body {
+    font-family: "Lato", sans-serif;
+    background-color: var(--secondary-yellow);
+}
+
+.main_button {
+    display: flex;
+    gap: var(--button-gap);
+    padding: var(--header-button-height) var(--standard-unit);
+    background-color: var(--secondary-yellow);
+    border: none;
+    border-radius: var(--button-radius);
+    width: fit-content;
+    align-items: center;
+    align-self: flex-start;
+}
+
+.main_button.respo span {
+    display: none;
+}
+
+.addform .main_button {
+    background-color: var(--black);
+    color: var(--main-yellow);
+}
+
+.loader {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--main-yellow);
+    width: 100%;
+    height: 100%;
+    display: none;
+}
+
+.loader.active {
+    display: flex;
+}
+
+main section.active {
+    display: block;
+}
+
+.loader h1 {
+    font-size: var(--loader-size);
+    text-align: center;
+}
+
+.loader svg {
+    width: 10rem;
+    animation: loading 0.75s ease infinite;
+}
+
+@keyframes loading {
+    from{
+        transform: rotate(0turn);
+    }
+    to{
+        transform: rotate(1turn);
+    }
+}
+
+/*Header*/
+header {
+    background-color: var(--main-yellow);
+}
+
+header div {
+    display: flex;
+    align-items: center;
+    gap: var(--standard-unit);
+    padding: var(--standard-unit);
+}
+
+header div h1 {
+    font-size: var(--title);
+}
+
+header div svg{
+    width: var(--logo-width);
+}
+
+header section {
+    padding: var(--header-unit) var(--standard-unit);
+}
+
+header section h2 {
+    font-size: var(--big-title);
+    line-height: var(--medium-lineheight);
+}
+
+header section > p {
+    padding: var(--p-height) 0;
+    font-size: var(--standard-unit);
+}
+
+.subpage {
+    display: flex;
+    justify-content: space-between;
+}
+
+.subpage h2 {
+    font-size: var(--mobile-subpagetitle);
+}
+
+.subpage div {
+    order: 2;
+    flex-shrink: 0;
+}
+
+.subpage.artistp {
+    padding-bottom: var(--desktop-padding-width);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+
+.subpage.artistp section {
+    display: flex;
+    gap: var(--standard-unit);
+    align-items: center;
+}
+
+.subpage.artistp section a {
+    background-color: transparent;
+}
+
+.subpage.artistp section svg {
+    width: var(--arrow-width);
+}
+
+/*Main*/
+main {
+    background-color: var(--white);
+}
+
+main section {
+    display: none;
+}
+
+main nav {
+    display: flex;
+    justify-content: space-evenly;
+    padding: 0 var(--standard-unit);
+    border-bottom: var(--standard-border);
+}
+
+main a {
+    font-size: var(--mainlinks-size);
+    text-decoration: none;
+}
+
+main nav a {
+    color: var(--gray);
+    text-align: center;
+    padding: var(--mainlinks-size) var(--standard-unit);
+}
+
+main nav a.active {
+    color: var(--black);
+    background-image: url(../IMG/Indicator.svg);
+    background-position: bottom;
+    background-repeat: no-repeat;
+}
+
+/*Opmaak nummerdivs*/
+.card {
+    display: flex;
+    padding: var(--standard-unit);
+    gap: var(--standard-unit);
+}
+
+.ranking {
+    position: relative;
+}
+
+.rankup {
+    position: absolute;
+    background-color: var(--black);
+    color: var(--white);
+    font-size: var(--rankup-size);
+    border-radius: var(--button-radius);
+    padding: var(--footer-button-height) var(--standard-unit);
+    top: 1.5rem;
+    right: -0.6rem;
+}
+
+.space_det_fav {
+    display: flex;
+    flex: 1;
+    justify-content: space-between;
+    border-bottom: var(--standard-border);
+    padding-bottom: var(--standard-unit);
+}
+
+.card:last-of-type .space_det_fav {
+    border: none;
+}
+
+.card:last-of-type {
+    padding-bottom: var(--mobile-lastcardpb);
+}
+
+.card h3 {
+    font-size: var(--title);
+}
+
+.album {
+    display: flex;
+    align-items: center;
+    padding: var(--button-gap) 0;
+    gap: var(--footer-button-height);
+}
+
+.album svg {
+    width: var(--standard-unit);
+}
+
+.album path {
+    fill: var(--gray);
+}
+
+.album p {
+    font-size: var(--footerlinks-size);
+}
+
+.card .indexb {
+    border: none;
+    border-radius: var(--standard-unit);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-self: flex-start;
+    padding: var(--header-button-height) var(--standard-unit);
+}
+
+.card .indexb p {
+    font-size: var(--standard-unit);
+}
+
+.card .indexb.favorite_button {
+    background-color: var(--main-yellow);
+}
+.card .indexb.favorite_button.favorited {
+    background-color: var(--black);
+}
+
+.card .indexb.favorite_button.favorited path {
+    fill: var(--main-yellow);
+}
+
+.artists {
+    padding: var(--standard-unit);
+}
+
+.artists .card {
+    border-radius: var(--title);
+    margin-bottom: var(--button-gap);
+    background-color: var(--lightgray);
+}
+
+.artists .indexb {
+    background-color: var(--white);
+}
+
+.addform {
+    padding: var(--standard-unit);
+    border-bottom: var(--standard-border);
+}
+
+.addform form div {
+    margin-top: var(--standard-unit);
+    padding: 0 var(--standard-unit);
+    padding-top: var(--footerlinks-size);
+    display: flex;
+    flex-direction: column;
+    background-color: var(--lightgray);
+    border-bottom: var(--standard-border);
+    border-color: var(--gray);
+}
+
+.addform label {
+    font-size: var(--footerlinks-size);
+    color: var(--gray);
+}
+
+.addform input {
+    border: none;
+    background-color: var(--lightgray);
+    padding-bottom: var(--footerlinks-size);
+}
+
+.addform input:focus {
+    outline:none;
+}
+
+.addform button {
+    margin-top: var(--standard-unit);
+}
+
+.addform button path {
+    fill: var(--main-yellow);
+}
+
+.mysongs_title {
+    padding: var(--standard-unit);
+}
+
+.my_songs h2 {
+    font-size: var(--arrow-width);
+}
+
+
+/*Footer*/
+footer {
+    background-color: var(--secondary-yellow);
+    position: fixed;
+    width: 100%;
+    bottom: 0;
+    left: 0;
+}
+
+footer div > svg, footer > a {
+    display: none;
+}
+
+footer ul {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 var(--standard-unit);
+}
+
+footer li {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 0.5rem var(--standard-unit);
+}
+
+footer a {
+    font-size: var(--footerlinks-size);
+    text-decoration: none;
+    color: var(--black);
+    text-align: center;
+}
+
+
+footer li svg {
+    padding: var(--footer-button-height) var(--standard-unit);
+    margin: 0 auto;
+}
+
+footer li path {
+    fill: var(--black);
+}
+
+footer li.active svg{
+    background-color: var(--black);
+    border-radius: var(--button-radius);
+}
+
+footer li.active path {
+    fill: var(--secondary-yellow);
+}
+
+@media (min-width: 50rem) {
+    .main_button.respo span {
+        display: block;
+    }
+
+    .loader {
+        margin: calc(var(--standard-unit) - 2rem) 0;
+    }
+
+    body {
+        display: flex;
+        margin: var(--button-gap) 0;
+    }
+
+    .desktop {
+        order: 2;
+        width: 100%;
+        margin: var(--standard-unit);
+        border-radius: var(--loader-size);
+
+        height: 96vh;
+        max-height: 96vh;
+        overflow-y: auto;
+    }
+
+    header > div {
+        display: none;
+    }
+
+    header section {
+        padding: var(--desktop-padding-height) var(--desktop-padding-width);
+    }
+
+    .subpage h2 {
+        font-size: var(--desktop-subpagetitle);
+    }
+
+    .subpage.artistp {
+        padding-bottom: 0;
+        padding-top: var(--desktop-padding-width);
+    }
+
+    main {
+        padding-left: var(--desktop-padding-width);
+        padding-right: var(--desktop-padding-width);
+    }
+
+    main section.artists {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+        gap: var(--standard-unit);
+    }
+
+    main section.artists .card:first-of-type {
+        grid-row: span 2;
+    }
+
+    .card:last-of-type {
+    padding-bottom: var(--standard-unit);
+}
+
+    footer {
+        width: auto;
+        position: static;
+    }
+
+    footer div > svg, footer > a {
+    display: block;
+    padding: var(--standard-unit);
+    }
+
+    footer div {
+        display: flex;
+        gap: 2rem;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    footer {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+    }
+    
+    footer ul {
+        flex-direction: column;
+    }
+}
+
+/*Darkmode*/
+.darkmode a {
+    color: var(--secondary-yellow);
+}
+
+.darkmode .loader {
+    background-color: var(--dark-header);
+}
+
+.darkmode .loader path, .darkmode .loader h1 {
+    fill: var(--main-yellow);
+    color: var(--main-yellow);
+}
+
+.darkmode, .darkmode footer {
+    background-color: var(--gray);
+}
+
+.darkmode header {
+    background-color: var(--dark-header);
+    color: var(--main-yellow);
+}
+
+.darkmode header div svg path, .darkmode footer div > svg path {
+    fill: var(--main-yellow);
+}
+
+.darkmode header a {
+    background-color: var(--gray);
+}
+
+.darkmode header a path {
+    fill: var(--secondary-yellow);
+}
+
+.darkmode .main_button.respo {
+    background-color: var(--gray);
+    color: var(--main-yellow);
+}
+
+.darkmode .main_button.respo path {
+    fill: var(--main-yellow);
+}
+
+.darkmode main {
+    background-color: var(--dark-main);
+}
+
+.darkmode main nav a{
+    color: var(--lightgray);
+}
+
+.darkmode main nav a.active {
+    color: gray;
+    background-image: url(../IMG/IndicatorGray.svg);
+}
+
+.darkmode .indexb {
+    color: var(--white);
+    background-color: var(--dark-rank);
+}
+
+.darkmode .indexb.favorite_button {
+    background-color: transparent;
+}
+
+.darkmode .indexb.favorite_button path {
+    fill: var(--lightgray);
+}
+
+.darkmode .indexb.favorite_button.favorited {
+    background-color: var(--dark-header);
+}
+
+.darkmode .card .indexb.favorite_button.favorited path {
+    fill: var(--main-yellow);
+}
+
+.darkmode .rankup {
+    background-color: var(--lightgray);
+    color: var(--black);
+}
+
+.darkmode .title {
+    color: var(--white);
+}
+
+.darkmode .artist, .darkmode .album {
+    color: var(--lightgray);
+}
+
+.darkmode .album path {
+    fill: var(--white);
+}
+
+.darkmode .artists .card {
+    background-color: var(--dark-header);
+}
+
+.darkmode .artists .card .space_det_fav {
+    border: none;
+}
+
+.darkmode .artists .main_button.respo path {
+    fill: var(--main-yellow);
+}
+
+.darkmode form div, .darkmode input, .darkmode label {
+    background-color: var(--dark-header);
+    color: var(--white);
+}
+
+.darkmode form .main_button {
+    color: var(--black);
+    background-color: var(--main-yellow);
+}
+
+.darkmode form .main_button path {
+    fill: var(--black);
+}
+
+.darkmode .mysongs_title h2 {
+    color: var(--white);
+}
+
+.darkmode footer a path {
+    fill: var(--main-yellow);
+}
+
+.darkmode footer li.active svg {
+    background-color: var(--secondary-yellow);
+}
+
+.darkmode footer li.active path {
+    fill: var(--gray);
+}
